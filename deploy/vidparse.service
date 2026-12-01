@@ -1,0 +1,23 @@
+[Unit]
+Description=vidparse - 视频解析 / 直链 / 下载 / 转码
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+Group=__GROUP__
+WorkingDirectory=__APP_DIR__
+ExecStart=__PYTHON__ __APP_DIR__/app.py
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=__APP_DIR__
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
