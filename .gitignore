@@ -16,3 +16,8 @@ engine/xhs.bak/
 config.env
 logs/
 *.log
+
+# 演示视频不入库（体积大，且不随仓库分发）
+docs/*.mp4
+docs/*.mov
+docs/*.webm
